@@ -169,6 +169,38 @@
       font-size: 14px;
     }
 
+    .site-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .site-switcher a {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 6px 11px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: color var(--transition), background-color var(--transition);
+    }
+
+    .site-switcher a:hover {
+      color: var(--ink);
+    }
+
+    .site-switcher a[aria-current="page"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
+    }
+
     .desktop-nav {
       display: flex;
       align-items: center;
@@ -222,6 +254,38 @@
 
     .mobile-drawer.is-open {
       display: block;
+    }
+
+    .mobile-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 4px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mobile-switcher a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .mobile-switcher a[aria-current="page"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
     }
 
     .mobile-nav-list {
@@ -1288,6 +1352,23 @@
       100% { background-color: var(--sheet-soft); }
     }
 
+    @media (max-width: 1180px) {
+      .brand-sub {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1060px) {
+      .site-switcher,
+      .desktop-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
+
     @media (max-width: 960px) {
       .hero-grid,
       .sheet-layout,
@@ -1301,14 +1382,6 @@
     }
 
     @media (max-width: 900px) {
-      .desktop-nav {
-        display: none;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-      }
-
       .split-grid,
       .pricing-grid,
       .deal-steps {
@@ -1356,6 +1429,21 @@
         flex-shrink: 0;
       }
 
+      .btn {
+        white-space: normal;
+        text-align: center;
+      }
+
+      .cta-box {
+        padding: 22px 18px;
+      }
+
+      .cta-copy,
+      .cta-actions {
+        min-width: 0;
+        width: 100%;
+      }
+
       .hero-actions .btn,
       .cta-actions .btn {
         width: 100%;
@@ -1392,6 +1480,12 @@
         <span>BookingBot <span class="brand-sub">· Apps Script</span></span>
       </a>
 
+      <nav class="site-switcher" aria-label="Розділи портфоліо">
+        <a data-link="hub" href="https://iplow.github.io/">Головна</a>
+        <a data-link="sites-portfolio" href="https://iplow.github.io/web-landing-demo/">Сайти</a>
+        <a href="#top" aria-current="page">Telegram-боти</a>
+      </nav>
+
       <nav class="desktop-nav" aria-label="Навігація сторінкою">
         <ul class="nav-links">
           <li><a href="#live-sheet">Таблиця</a></li>
@@ -1420,6 +1514,11 @@
     </div>
 
     <div class="mobile-drawer" id="mobile-drawer">
+      <nav class="mobile-switcher" aria-label="Розділи портфоліо">
+        <a data-link="hub" href="https://iplow.github.io/">Головна</a>
+        <a data-link="sites-portfolio" href="https://iplow.github.io/web-landing-demo/">Сайти</a>
+        <a href="#top" aria-current="page">Telegram-боти</a>
+      </nav>
       <ul class="mobile-nav-list">
         <li><a href="#live-sheet">Таблиця заявок</a></li>
         <li><a href="#how-it-works">Як працює</a></li>
@@ -1894,6 +1993,8 @@
         Онлайн-запис у Telegram і Google Таблицю · Демо: <code>@zapis_demo_ua_bot</code>
       </p>
       <div class="footer-links">
+        <a data-link="hub" href="https://iplow.github.io/">Головна</a>
+        <a data-link="sites-portfolio" href="https://iplow.github.io/web-landing-demo/">Сайти</a>
         <a data-link="repo" href="https://github.com/iplow/tg-booking-bot-demo" target="_blank" rel="noopener">Код на GitHub</a>
         <a data-link="contact" href="https://t.me/botflow_ua" target="_blank" rel="noopener">Telegram</a>
       </div>
@@ -1902,6 +2003,8 @@
 
   <script>
     const PORTFOLIO_CONFIG = {
+      hubUrl: 'https://iplow.github.io/',
+      sitesPortfolioUrl: 'https://iplow.github.io/web-landing-demo/',
       demoBotUsername: 'zapis_demo_ua_bot',
       contactUsername: 'botflow_ua',
       githubRepoUrl: 'https://github.com/iplow/tg-booking-bot-demo',
@@ -1965,6 +2068,12 @@
     function applyPortfolioLinks() {
       const cleanDemo = PORTFOLIO_CONFIG.demoBotUsername.replace(/^@/, '');
       const cleanContact = PORTFOLIO_CONFIG.contactUsername.replace(/^@/, '');
+      document.querySelectorAll('[data-link="hub"]').forEach((el) => {
+        el.href = PORTFOLIO_CONFIG.hubUrl;
+      });
+      document.querySelectorAll('[data-link="sites-portfolio"]').forEach((el) => {
+        el.href = PORTFOLIO_CONFIG.sitesPortfolioUrl;
+      });
       document.querySelectorAll('[data-link="demo-bot"]').forEach((el) => {
         el.href = 'https://t.me/' + cleanDemo;
       });
